@@ -4,34 +4,37 @@
     <title>Search for a Value</title>
 </head>
 <body>
-
     <h1>Search for a Value</h1>
-    <label>Enter array values (put comma per values):</label>
+    <label>Enter array values (separated by commas):</label>
     <br>
     <input type="text" id="arrayInput">
     <br><br>
+
     <label>Enter value to search:</label>
     <br>
     <input type="text" id="searchValue">
     <br><br>
-    
+
     <button onclick="searchArray()">Search</button>
     <h2>Result:</h2>
     <p id="result"></p>
 
     <script>
-        function search() {
+        function searchArray() {
 
             let input = document.getElementById("arrayInput").value;
-            let search = document.getElementById("search").value;
+            let searchValue = document.getElementById("searchValue").value;
 
             let array = input.split(",");
             let found = false;
 
             for (let i = 0; i < array.length; i++) {
-                if (array[i].trim() == search.trim()) {
+
+                if (array[i].trim() == searchValue.trim()) {
+
                     document.getElementById("result").innerHTML =
-                        'Value "' + search + '" found at index ' + i + '.';
+                        'Value "' + searchValue + '" found at index ' + i + '.';
+
                     found = true;
                     break;
                 }
@@ -43,15 +46,6 @@
             }
         }
     </script>
-</body>
-</html>                }
-            }
 
-            if (found == false) {
-                document.getElementById("result").innerHTML =
-                    'Value "' + searchValue + '" does not exist in the array.';
-            }
-        }
-    </script>
 </body>
 </html>
